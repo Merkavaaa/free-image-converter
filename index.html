@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бесплатный конвертер изображений</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Конвертер фото</h1>
+        <p>Конвертируйте, сжимайте и меняйте размер прямо в браузере.</p>
+
+        <input type="file" id="uploadInput" accept="image/*">
+        
+        <div class="settings" id="settingsBlock" style="display: none;">
+            <div class="setting-group">
+                <label for="formatSelect">Формат:</label>
+                <select id="formatSelect">
+                    <option value="image/jpeg">JPEG</option>
+                    <option value="image/png">PNG</option>
+                    <option value="image/webp">WebP (лучшее сжатие)</option>
+                </select>
+            </div>
+
+            <div class="setting-group" id="qualitySettings">
+                <label for="qualitySlider">Качество сжатия: <span id="qualityValue">80</span>%</label>
+                <input type="range" id="qualitySlider" min="1" max="100" value="80">
+            </div>
+
+            <!-- Новый блок: Изменение размера -->
+            <div class="setting-group">
+                <label>Размер (Ширина x Высота в пикселях):</label>
+                <div class="resize-inputs">
+                    <input type="number" id="inputWidth" placeholder="Ширина">
+                    <span>x</span>
+                    <input type="number" id="inputHeight" placeholder="Высота">
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="keepRatio" checked>
+                    <label for="keepRatio">Сохранять пропорции</label>
+                </div>
+            </div>
+        </div>
+
+        <button id="downloadBtn" style="display: none;">Скачать результат</button>
+        <canvas id="canvas" style="display: none;"></canvas>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
